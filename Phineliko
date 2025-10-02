@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taste of Ghana Restaurant</title>
+    <style>
+        :root {
+            --primary: #e67e22;
+            --secondary: #2c3e50;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        
+        header {
+            background-color: var(--secondary);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 1rem;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #d35400;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--secondary);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+        
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .category-btn {
+            background: none;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 0.5rem 1.5rem;
+            margin: 0 0.5rem 0.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .category-btn.active, .category-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .menu-item {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .menu-item-content {
+            padding: 1.5rem;
+        }
+        
+        .menu-item-title {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .menu-item-title h3 {
+            color: var(--secondary);
+        }
+        
+        .price {
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .menu-item p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        
+        .add-to-cart {
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.7rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .add-to-cart:hover {
+            background-color: #d35400;
+        }
+        
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .contact-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .contact-card i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+        
+        .admin-panel {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .admin-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+        
+        .admin-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1001;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1rem;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            max-width: 400px;
+            height: 100%;
+            background-color: white;
+            box-shadow: -3px 0 10px rgba(0,0,0,0.1);
+            z-index: 1001;
+            overflow-y: auto;
+        }
+        
+        .cart-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .cart-items {
+            padding: 1.5rem;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-info h4 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+        }
+        
+        .quantity-btn {
+            background: none;
+            border: 1px solid #ddd;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .quantity {
+            margin: 0 0.5rem;
+        }
+        
+        .cart-total {
+            padding: 1.5rem;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            background-color: var(--success);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo" id="restaurant-name">Taste of Ghana</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#" id="cart-icon">Cart (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1 id="hero-title">Authentic Ghanaian Cuisine</h1>
+        <p id="hero-subtitle">Experience the rich flavors of Ghana with our traditional dishes and continental favorites</p>
+        <button class="btn" onclick="scrollToMenu()">View Our Menu</button>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="container" id="menu">
+        <h2 class="section-title">Our Menu</h2>
+        
+        <div class="menu-categories">
+            <button class="category-btn active" data-category="all">All</button>
+            <button class="category-btn" data-category="ghanaian">Ghanaian Dishes</button>
+            <button class="category-btn" data-category="continental">Continental Dishes</button>
+            <button class="category-btn" data-category="beverages">Beverages</button>
+        </div>
+        
+        <div class="menu-grid" id="menu-items">
+            <!-- Menu items will be dynamically loaded here -->
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="container" id="about">
+        <h2 class="section-title">About Us</h2>
+        <p id="about-text" style="text-align: center; max-width: 800px; margin: 0 auto; line-height: 1.6;">
+            Taste of Ghana brings you the authentic flavors of Ghanaian cuisine alongside continental favorites. 
+            Our chefs use traditional recipes and fresh ingredients to create dishes that will transport you to the heart of West Africa.
+            Whether you're craving the spicy kick of jollof rice or the comforting taste of banku with tilapia, we have something for everyone.
+        </p>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="container" id="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <div class="contact-info">
+            <div class="contact-card">
+                <i>📍</i>
+                <h3>Address</h3>
+                <p id="restaurant-address">123 Ghana Street, Accra, Ghana</p>
+            </div>
+            <div class="contact-card">
+                <i>📞</i>
+                <h3>Phone</h3>
+                <p id="restaurant-phone">+233 123 456 789</p>
+            </div>
+            <div class="contact-card">
+                <i>🕒</i>
+                <h3>Opening Hours</h3>
+                <p>Mon-Sun: 8:00 AM - 10:00 PM</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; <span id="current-year"></span> <span id="footer-restaurant-name">Taste of Ghana</span>. All rights reserved.</p>
+    </footer>
+
+    <!-- Admin Panel Button -->
+    <div class="admin-panel">
+        <button class="admin-btn" id="admin-btn">⚙️</button>
+    </div>
+
+    <!-- Admin Modal -->
+    <div class="modal" id="admin-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Admin Panel</h2>
+                <button class="close-btn" id="close-admin-modal">&times;</button>
+            </div>
+            
+            <div class="form-group">
+                <label for="admin-password">Admin Password</label>
+                <input type="password" id="admin-password" placeholder="Enter admin password">
+                <button class="btn" style="margin-top: 10px; width: 100%;" id="login-btn">Login</button>
+            </div>
+            
+            <div id="admin-controls" style="display: none;">
+                <h3>Restaurant Information</h3>
+                <div class="form-group">
+                    <label for="edit-name">Restaurant Name</label>
+                    <input type="text" id="edit-name" value="Taste of Ghana">
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-address">Address</label>
+                    <input type="text" id="edit-address" value="123 Ghana Street, Accra, Ghana">
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-phone">Phone</label>
+                    <input type="text" id="edit-phone" value="+233 123 456 789">
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-hero-title">Hero Title</label>
+                    <input type="text" id="edit-hero-title" value="Authentic Ghanaian Cuisine">
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-hero-subtitle">Hero Subtitle</label>
+                    <textarea id="edit-hero-subtitle">Experience the rich flavors of Ghana with our traditional dishes and continental favorites</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-about">About Text</label>
+                    <textarea id="edit-about" rows="4">Taste of Ghana brings you the authentic flavors of Ghanaian cuisine alongside continental favorites. Our chefs use traditional recipes and fresh ingredients to create dishes that will transport you to the heart of West Africa. Whether you're craving the spicy kick of jollof rice or the comforting taste of banku with tilapia, we have something for everyone.</textarea>
+                </div>
+                
+                <h3>Menu Management</h3>
+                <div class="form-group">
+                    <label for="menu-category">Category</label>
+                    <select id="menu-category">
+                        <option value="ghanaian">Ghanaian Dishes</option>
+                        <option value="continental">Continental Dishes</option>
+                        <option value="beverages">Beverages</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="menu-name">Item Name</label>
+                    <input type="text" id="menu-name" placeholder="Enter item name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="menu-price">Price ($)</label>
+                    <input type="number" id="menu-price" placeholder="Enter price" step="0.01">
+                </div>
+                
+                <div class="form-group">
+                    <label for="menu-description">Description</label>
+                    <textarea id="menu-description" placeholder="Enter item description"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="menu-image">Image URL</label>
+                    <input type="text" id="menu-image" placeholder="Enter image URL">
+                </div>
+                
+                <button class="btn" id="add-menu-item">Add Menu Item</button>
+                
+                <div style="margin-top: 2rem;">
+                    <button class="btn" id="save-changes" style="background-color: var(--success);">Save All Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-header">
+            <h2>Your Order</h2>
+            <button class="close-btn" id="close-cart">&times;</button>
+        </div>
+        
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be dynamically loaded here -->
+        </div>
+        
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cart-total-price">$0.00</span>
+        </div>
+        
+        <button class="checkout-btn">Checkout</button>
+    </div>
+
+    <script>
+        // Restaurant data
+        let restaurantData = {
+            name: "Taste of Ghana",
+            address: "123 Ghana Street, Accra, Ghana",
+            phone: "+233 123 456 789",
+            heroTitle: "Authentic Ghanaian Cuisine",
+            heroSubtitle: "Experience the rich flavors of Ghana with our traditional dishes and continental favorites",
+            aboutText: "Taste of Ghana brings you the authentic flavors of Ghanaian cuisine alongside continental favorites. Our chefs use traditional recipes and fresh ingredients to create dishes that will transport you to the heart of West Africa. Whether you're craving the spicy kick of jollof rice or the comforting taste of banku with tilapia, we have something for everyone.",
+            menu: [
+                {
+                    id: 1,
+                    name: "Jollof Rice with Chicken",
+                    price: 12.99,
+                    description: "Aromatic rice cooked in a rich tomato sauce with spices, served with grilled chicken.",
+                    category: "ghanaian",
+                    image: "https://images.unsplash.com/photo-1598511751567-00380553f3bd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                },
+                {
+                    id: 2,
+                    name: "Banku with Tilapia",
+                    price: 14.99,
+                    description: "Fermented corn and cassava dough served with grilled tilapia and spicy pepper sauce.",
+                    category: "ghanaian",
+                    image: "https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                },
+                {
+                    id: 3,
+                    name: "Waakye",
+                    price: 10.99,
+                    description: "Rice and beans cooked with sorghum leaves, served with spaghetti, boiled egg, and stew.",
+                    category: "ghanaian",
+                    image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                },
+                {
+                    id: 4,
+                    name: "Grilled Salmon",
+                    price: 18.99,
+                    description: "Fresh salmon fillet grilled to perfection, served with roasted vegetables and lemon butter sauce.",
+                    category: "continental",
+                    image: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                },
+                {
+                    id: 5,
+                    name: "Beef Burger",
+                    price: 11.99,
+                    description: "Juicy beef patty with lettuce, tomato, onion, and special sauce in a toasted bun.",
+                    category: "continental",
+                    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                },
+                {
+                    id: 6,
+                    name: "Pasta Carbonara",
+                    price: 13.99,
+                    description: "Classic Italian pasta with creamy sauce, pancetta, and parmesan cheese.",
+                    category: "continental",
+                    image: "https://images.unsplash.com/photo-1621996346565-e3dbc353d2e5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                },
+                {
+                    id: 7,
+                    name: "Palm Wine",
+                    price: 5.99,
+                    description: "Traditional fermented palm sap, a popular Ghanaian beverage.",
+                    category: "beverages",
+                    image: "https://images.unsplash.com/photo-1544145945-f90425340c7e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                },
+                {
+                    id: 8,
+                    name: "Sobolo",
+                    price: 3.99,
+                    description: "Refreshing hibiscus tea with ginger and pineapple flavors.",
+                    category: "beverages",
+                    image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                },
+                {
+                    id: 9,
+                    name: "Fresh Orange Juice",
+                    price: 4.99,
+                    description: "Freshly squeezed orange juice, served chilled.",
+                    category: "beverages",
+                    image: "https://images.unsplash.com/photo-1613478223719-2ab802602423?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                }
+            ]
+        };
+
+        // Cart data
+        let cart = [];
+
+        // DOM Elements
+        const adminBtn = document.getElementById('admin-btn');
+        const adminModal = document.getElementById('admin-modal');
+        const closeAdminModal = document.getElementById('close-admin-modal');
+        const adminPassword = document.getElementById('admin-password');
+        const loginBtn = document.getElementById('login-btn');
+        const adminControls = document.getElementById('admin-controls');
+        const saveChangesBtn = document.getElementById('save-changes');
+        const menuItemsContainer = document.getElementById('menu-items');
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const cartIcon = document.getElementById('cart-icon');
+        const cartModal = document.getElementById('cart-modal');
+        const closeCart = document.getElementById('close-cart');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartCount = document.getElementById('cart-count');
+        const cartTotalPrice = document.getElementById('cart-total-price');
+        const addMenuItemBtn = document.getElementById('add-menu-item');
+
+        // Admin password (in a real app, this would be more secure)
+        const ADMIN_PASSWORD = "admin123";
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current year in footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            
+            // Load restaurant data
+            loadRestaurantData();
+            
+            // Load menu items
+            loadMenuItems();
+            
+            // Set up event listeners
+            setupEventListeners();
+        });
+
+        // Load restaurant data to the page
+        function loadRestaurantData() {
+            document.getElementById('restaurant-name').textContent = restaurantData.name;
+            document.getElementById('footer-restaurant-name').textContent = restaurantData.name;
+            document.getElementById('hero-title').textContent = restaurantData.heroTitle;
+            document.getElementById('hero-subtitle').textContent = restaurantData.heroSubtitle;
+            document.getElementById('about-text').textContent = restaurantData.aboutText;
+            document.getElementById('restaurant-address').textContent = restaurantData.address;
+            document.getElementById('restaurant-phone').textContent = restaurantData.phone;
+            
+            // Set admin form values
+            document.getElementById('edit-name').value = restaurantData.name;
+            document.getElementById('edit-address').value = restaurantData.address;
+            document.getElementById('edit-phone').value = restaurantData.phone;
+            document.getElementById('edit-hero-title').value = restaurantData.heroTitle;
+            document.getElementById('edit-hero-subtitle').value = restaurantData.heroSubtitle;
+            document.getElementById('edit-about').value = restaurantData.aboutText;
+        }
+
+        // Load menu items based on category
+        function loadMenuItems(category = 'all') {
+            menuItemsContainer.innerHTML = '';
+            
+            const filteredItems = category === 'all' 
+                ? restaurantData.menu 
+                : restaurantData.menu.filter(item => item.category === category);
+            
+            filteredItems.forEach(item => {
+                const menuItem = document.createElement('div');
+                menuItem.className = 'menu-item';
+                menuItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>${item.name}</h3>
+                            <span class="price">$${item.price.toFixed(2)}</span>
+                        </div>
+                        <p>${item.description}</p>
+                        <button class="add-to-cart" data-id="${item.id}">Add to Cart</button>
+                    </div>
+                `;
+                menuItemsContainer.appendChild(menuItem);
+            });
+            
+            // Add event listeners to add to cart buttons
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = parseInt(this.getAttribute('data-id'));
+                    addToCart(itemId);
+                });
+            });
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Admin panel
+            adminBtn.addEventListener('click', () => {
+                adminModal.style.display = 'flex';
+            });
+            
+            closeAdminModal.addEventListener('click', () => {
+                adminModal.style.display = 'none';
+            });
+            
+            loginBtn.addEventListener('click', () => {
+                if (adminPassword.value === ADMIN_PASSWORD) {
+                    adminControls.style.display = 'block';
+                    adminPassword.value = '';
+                } else {
+                    alert('Incorrect password!');
+                }
+            });
+            
+            saveChangesBtn.addEventListener('click', saveRestaurantData);
+            
+            // Menu categories
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    loadMenuItems(this.getAttribute('data-category'));
+                });
+            });
+            
+            // Cart
+            cartIcon.addEventListener('click', () => {
+                cartModal.style.display = 'block';
+                updateCartDisplay();
+            });
+            
+            closeCart.addEventListener('click', () => {
+                cartModal.style.display = 'none';
+            });
+            
+            // Add menu item
+            addMenuItemBtn.addEventListener('click', addNewMenuItem);
+        }
+
+        // Save restaurant data from admin form
+        function saveRestaurantData() {
+            restaurantData.name = document.getElementById('edit-name').value;
+            restaurantData.address = document.getElementById('edit-address').value;
+            restaurantData.phone = document.getElementById('edit-phone').value;
+            restaurantData.heroTitle = document.getElementById('edit-hero-title').value;
+            restaurantData.heroSubtitle = document.getElementById('edit-hero-subtitle').value;
+            restaurantData.aboutText = document.getElementById('edit-about').value;
+            
+            loadRestaurantData();
+            alert('Changes saved successfully!');
+        }
+
+        // Add new menu item
+        function addNewMenuItem() {
+            const category = document.getElementById('menu-category').value;
+            const name = document.getElementById('menu-name').value;
+            const price = parseFloat(document.getElementById('menu-price').value);
+            const description = document.getElementById('menu-description').value;
+            const image = document.getElementById('menu-image').value;
+            
+            if (!name || !price || !description) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            const newItem = {
+                id: restaurantData.menu.length > 0 ? Math.max(...restaurantData.menu.map(item => item.id)) + 1 : 1,
+                name,
+                price,
+                description,
+                category,
+                image: image || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'
+            };
+            
+            restaurantData.menu.push(newItem);
+            
+            // Clear form
+            document.getElementById('menu-name').value = '';
+            document.getElementById('menu-price').value = '';
+            document.getElementById('menu-description').value = '';
+            document.getElementById('menu-image').value = '';
+            
+            // Reload menu
+            const activeCategory = document.querySelector('.category-btn.active').getAttribute('data-category');
+            loadMenuItems(activeCategory);
+            
+            alert('Menu item added successfully!');
+        }
+
+        // Cart functionality
+        function addToCart(itemId) {
+            const item = restaurantData.menu.find(i => i.id === itemId);
+            if (!item) return;
+            
+            const existingItem = cart.find(i => i.id === itemId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: item.id,
+                    name: item.name,
+                    price: item.price,
+                    quantity: 1
+                });
+            }
+            
+            updateCartCount();
+            alert(`${item.name} added to cart!`);
+        }
+
+        function updateCartCount() {
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+        }
+
+        function updateCartDisplay() {
+            cartItemsContainer.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p>Your cart is empty</p>';
+                cartTotalPrice.textContent = '$0.00';
+                return;
+            }
+            
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <p>$${item.price.toFixed(2)}</p>
+                    </div>
+                    <div class="cart-item-controls">
+                        <button class="quantity-btn" data-id="${item.id}" data-action="decrease">-</button>
+                        <span class="quantity">${item.quantity}</span>
+                        <button class="quantity-btn" data-id="${item.id}" data-action="increase">+</button>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(cartItem);
+            });
+            
+            cartTotalPrice.textContent = `$${total.toFixed(2)}`;
+            
+            // Add event listeners to quantity buttons
+            document.querySelectorAll('.quantity-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = parseInt(this.getAttribute('data-id'));
+                    const action = this.getAttribute('data-action');
+                    updateCartItem(itemId, action);
+                });
+            });
+        }
+
+        function updateCartItem(itemId, action) {
+            const item = cart.find(i => i.id === itemId);
+            if (!item) return;
+            
+            if (action === 'increase') {
+                item.quantity += 1;
+            } else if (action === 'decrease') {
+                item.quantity -= 1;
+                if (item.quantity === 0) {
+                    cart = cart.filter(i => i.id !== itemId);
+                }
+            }
+            
+            updateCartCount();
+            updateCartDisplay();
+        }
+
+        // Utility functions
+        function scrollToMenu() {
+            document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === adminModal) {
+                adminModal.style.display = 'none';
+            }
+            if (e.target === cartModal) {
+                cartModal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
